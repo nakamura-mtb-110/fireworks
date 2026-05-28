@@ -214,7 +214,7 @@ padding:30px;
 <div class="message" id="message"></div>
 
 <button onclick="showFinalMessage()">
-click here cutie &lt;3
+click here cutie ❤️
 </button>
 
 </div>
@@ -363,6 +363,12 @@ window.innerWidth;
 canvas.height =
 window.innerHeight;
 
+// Handle window resize
+window.addEventListener("resize", ()=>{
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+});
+
 class Firework{
 
 constructor(){
@@ -431,8 +437,12 @@ this.particles
 
 p.x += p.dx;
 p.y += p.dy;
+p.dy += 0.2;
 p.life--;
 });
+
+this.particles = 
+this.particles.filter(p => p.life > 0);
 }
 }
 
@@ -460,6 +470,8 @@ ctx.fill();
 this.particles
 .forEach(p=>{
 
+ctx.globalAlpha = p.life / 100;
+
 ctx.beginPath();
 
 ctx.arc(
@@ -475,6 +487,8 @@ this.color;
 
 ctx.fill();
 });
+
+ctx.globalAlpha = 1;
 }
 }
 }
@@ -501,6 +515,12 @@ fireworks.forEach(f=>{
 f.update();
 f.draw();
 });
+
+fireworks = 
+fireworks.filter(f => 
+f.particles.length > 0 || 
+!f.exploded
+);
 
 requestAnimationFrame(
 animate
