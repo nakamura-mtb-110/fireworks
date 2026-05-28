@@ -470,6 +470,8 @@ ctx.fill();
 this.particles
 .forEach(p=>{
 
+ctx.save();
+
 ctx.globalAlpha = p.life / 100;
 
 ctx.beginPath();
@@ -486,10 +488,14 @@ ctx.fillStyle =
 this.color;
 
 ctx.fill();
-});
 
-ctx.globalAlpha = 1;
+ctx.restore();
+});
 }
+}
+
+isActive(){
+return !this.exploded || this.particles.length > 0;
 }
 }
 
@@ -517,10 +523,7 @@ f.draw();
 });
 
 fireworks = 
-fireworks.filter(f => 
-f.particles.length > 0 || 
-!f.exploded
-);
+fireworks.filter(f => f.isActive());
 
 requestAnimationFrame(
 animate
